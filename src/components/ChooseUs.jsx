@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
-import chooseImg from "../assets/choose.jpg"; // Replace with actual image path
+import chooseImg from "../assets/Choose.jpg"; // Replace with actual image path
 
 export default function ChooseUs() {
   const sectionRef = useRef(null);
