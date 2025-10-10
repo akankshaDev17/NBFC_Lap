@@ -50,19 +50,19 @@ export default function ChooseUs() {
       }`}
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
-        {/* Left Image (Static now) */}
+        {/* Left Image */}
         <div className="md:w-1/2 flex justify-center">
           <img
             src={chooseImg}
             alt="Why Choose Us"
-            className="w-full max-w-md"
+            className="w-full max-w-md rounded-xl shadow-md transform transition-all duration-500 hover:scale-105 hover:shadow-2xl"
           />
         </div>
 
         {/* Right Content - Slider */}
         <div className="md:w-1/2 w-full">
           <h2 className="text-3xl md:text-4xl font-bold mb-8 text-[#2F2D72] text-center md:text-left">
-            Why Choose Us?
+            Why Choose <span className="text-[#F7BB04]">Us?</span>
           </h2>
 
           <Swiper
@@ -77,15 +77,20 @@ export default function ChooseUs() {
             {cards.map((card, index) => (
               <SwiperSlide key={index}>
                 <div
-                  className="p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-2xl animate-float"
+                  className="p-6 rounded-xl min-h-[220px] flex flex-col justify-center
+                             transform transition-all duration-500 hover:scale-105 hover:shadow-xl
+                             border-l-[6px] border-b-[6px] transition-colors bg-white hover:bg-[#fffbea]"
                   style={{
-                    background: "linear-gradient(to top, #F7BB04, #ffffff)",
+                    borderColor: "#F7BB04",
                   }}
                 >
-                  <h3 className="text-xl font-semibold mb-3 text-[#2F2D72]">
+                  <h3
+                    className="text-xl font-semibold mb-2"
+                    style={{ color: "#2F2D72" }}
+                  >
                     {card.title}
                   </h3>
-                  <p className="text-gray-800">{card.text}</p>
+                  <p className="text-gray-800 text-base">{card.text}</p>
                 </div>
               </SwiperSlide>
             ))}

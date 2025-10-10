@@ -23,7 +23,7 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       className="relative w-full flex items-center justify-center text-center overflow-hidden"
-      style={{ backgroundColor: "#2F2D72", height: "83vh" }} // Reduced height
+      style={{ backgroundColor: "#2F2D72", height: "65vh" }} // Reduced height
     >
       {/* Background Image */}
       <img

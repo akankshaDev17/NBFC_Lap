@@ -21,22 +21,22 @@ export default function Choose() {
 
   const cards = [
     {
-      icon: <FaGraduationCap size={40} color="#2F2D72" />,
+      icon: <FaGraduationCap size={80} color="#2F2D72" />,
       title: "Education & Family Needs",
       text: "Use LAP for your child’s education, a wedding in the family, or other major personal milestones.",
     },
     {
-      icon: <FaBusinessTime size={40} color="#2F2D72" />,
+      icon: <FaBusinessTime size={80} color="#2F2D72" />,
       title: "Business Expansion",
       text: "Leverage LAP to expand your business, invest in opportunities, and scale your growth efficiently.",
     },
     {
-      icon: <FaHeartbeat size={40} color="#2F2D72" />,
+      icon: <FaHeartbeat size={80} color="#2F2D72" />,
       title: "Medical Emergencies",
-      text: "Access quick funds during unexpected health emergencies without liquidating long-term assets.",
+      text: "Access quick funds during health emergencies without liquidating long-term assets.",
     },
     {
-      icon: <FaHandsHelping size={40} color="#2F2D72" />,
+      icon: <FaHandsHelping size={80} color="#2F2D72" />,
       title: "Debt Consolidation",
       text: "Simplify finances by consolidating multiple debts into one manageable LAP with lower EMIs.",
     },
@@ -51,7 +51,7 @@ export default function Choose() {
     >
       <div className="max-w-6xl mx-auto text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#2F2D72" }}>
-          Why Choose LAP?
+          Why Choose <span className="text-[#F7BB04]">LAP?</span>
         </h2>
       </div>
 
@@ -60,16 +60,16 @@ export default function Choose() {
         {cards.map((card, index) => (
           <div
             key={index}
-            className="p-6 rounded-xl shadow-lg transform transition-all duration-500 hover:scale-105 hover:shadow-2xl"
+            className="p-6 rounded-xl transform transition-all duration-500 hover:scale-105 hover:shadow-xl border-l-[6px] border-b-[6px] transition-colors bg-white hover:bg-[#fffbea]"
             style={{
-              background: "linear-gradient(to bottom, #F7BB04, #ffffff)",
+              borderColor: "#F7BB04",
             }}
           >
-            <div className="flex justify-center mb-4">{card.icon}</div>
-            <h3 className="text-xl font-semibold mb-2" style={{ color: "#2F2D72" }}>
+            <div className="flex justify-center mb-6">{card.icon}</div>
+            <h3 className="text-xl font-semibold mb-2" style={{ color: "#F7BB04" }}>
               {card.title}
             </h3>
-            <p className="text-gray-800 text-base">{card.text}</p>
+            <p className="text-gray-800 text-base text-justify">{card.text}</p>
           </div>
         ))}
       </div>
