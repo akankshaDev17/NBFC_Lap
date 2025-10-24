@@ -1,58 +1,88 @@
-// About.jsx
 import { useEffect, useRef, useState } from "react";
-import aboutImg from "../assets/about1.jpg"; // replace with actual path
+import aboutImg from "../assets/about.png"; 
 
 export default function About() {
   const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
+    const node = sectionRef.current;
+    if (!node || typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    let active = true;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!active) return;
+        if (entry.isIntersecting) setInView(true);
       },
       { threshold: 0.2 }
     );
-    if (sectionRef.current) observer.observe(sectionRef.current);
+    obs.observe(node);
+    return () => {
+      active = false;
+      obs.disconnect();
+    };
   }, []);
+
+  const imgSrc = typeof aboutImg === "string" ? aboutImg : aboutImg?.default || "";
 
   return (
     <section
       ref={sectionRef}
-      className={`w-full py-16 px-4 md:px-16 transition-all duration-1000 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-      }`}
+      className="
+        w-full py-16 md:py-20 overflow-hidden 
+        bg-gradient-to-r from-[#eef2ff] via-[#f3f7ff] to-[#eef2ff]
+      "
+      style={{ fontFamily: 'Roboto, sans-serif' }} // Body font
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
-        
-        {/* Left Card */}
-        <div
-          className="md:w-1/2 p-6 rounded-xl border-l-[6px] border-b-[6px] transform transition-all duration-500 hover:scale-105 hover:shadow-xl  transition-colors bg-white hover:bg-[#fffbea]"
-          style={{
-            borderColor: "#F7BB04",
-           
-          }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#2F2D72" }}>
-            About <span className="text-[#F7BB04]">Us </span>
-          </h2>
-          <p className="text-[#2F2D72] text-base text-justify">
-            Paul Merchants Finance, a proud subsidiary of the legacy-rich Paul Merchants Ltd., brings you an empowering financial solution Loan Against Property (LAP) to help you turn your dreams into reality.
-            With a solid foundation built over 34 years, Paul Merchants Ltd. has earned the trust of millions through its diverse portfolio in Forex, Travel, and other customer-centric services. Throughout its journey, the brand has consistently delivered solutions that enable progress, growth, and expansion for individuals and businesses alike.
-            This initiative isn't just about loans, it's about possibilities. It's about using the strength of your home or commercial space to step closer to your aspirations. With Paul Merchants Finance, your property becomes a powerful asset, and your trusted financial partner walks with you every step of the way.
-          </p>
-        </div>
+      <div className="mx-auto w-full max-w-[120rem] px-4 md:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-12">
+          {/* Text Left */}
+          <div
+            className={`order-2 md:order-1 rounded-xl md:pr-6 transition-all duration-700 ${
+              inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            }`}
+          >
+            <h2
+              className={`text-3xl md:text-4xl font-extrabold tracking-tight text-[#2F2D72] transition-all duration-700 ${
+                inView ? "opacity-100 delay-100" : "opacity-0"
+              }`}
+              style={{ fontFamily: 'Poppins, sans-serif' }} // Heading font
+            >
+              About <span className="text-[#F7BB04]">Us</span>
+            </h2>
+            <p
+              className={`mt-5 text-[15px] md:text-base text-justify  leading-7 md:leading-8 text-[#2F2D72] transition-all duration-700 ${
+                inView ? "opacity-100 translate-y-0 delay-200" : "opacity-0 translate-y-3"
+              }`}
+            >
+              Paul Merchants Finance, a proud subsidiary of the legacy‑rich Paul Merchants Ltd., brings an empowering financial solution Loan Against Property (LAP) to help turn dreams into reality. With a solid foundation built over 34 years, Paul Merchants Ltd. has earned the trust of millions through its diverse portfolio in Forex, Travel, and other customer‑centric services. Throughout its journey, the brand has delivered solutions that enable progress, growth, and expansion for individuals and businesses alike. This initiative is not just about loans; it is about possibilities—using the strength of a home or commercial space to step closer to aspirations. With Paul Merchants Finance, property becomes a powerful asset, and a trusted financial partner walks every step of the way.
+            </p>
+            <span className="mt-6 hidden md:inline-block h-1 w-24 rounded-full bg-[#F7BB04] animate-pulse" />
+          </div>
 
-        {/* Right Image */}
-        <div className="md:w-1/2 flex justify-center p-4 rounded-xl transform transition-all duration-500 hover:scale-105 hover:shadow-xl">
-          <img
-            src={aboutImg}
-            alt="About Paul Merchants Finance"
-            className="w-full max-w-md rounded-xl shadow-md"
-          />
+          {/* Image Right */}
+          <div
+            className={`order-1 md:order-2 flex justify-center md:justify-end transition-all duration-700 ${
+              inView ? "opacity-100 translate-y-0 delay-300" : "opacity-0 translate-y-6"
+            }`}
+          >
+            <div className="relative w-full max-w-xl md:max-w-none md:w-[90%]">
+              <img
+                src={imgSrc}
+                alt="About Paul Merchants Finance"
+                className="w-full rounded-xl shadow-xl ring-1 ring-black/5 hover:scale-[1.02] hover:shadow-2xl transition-transform duration-500"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                  console.error("About image failed to load:", imgSrc);
+                }}
+              />
+              <div className="pointer-events-none absolute -z-10 -top-6 -left-6 h-28 w-28 rounded-full bg-[#F7BB04]/20 blur-2xl" />
+            </div>
+          </div>
         </div>
       </div>
     </section>

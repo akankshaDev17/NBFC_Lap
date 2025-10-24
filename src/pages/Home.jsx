@@ -8,6 +8,7 @@ import ChooseUs from '../components/ChooseUs'
 import AboutUs from '../components/AboutUs'
 import Apply from '../components/Apply'
 import FAQ from '../components/FAQ'
+import LoanSchemes from '../components/LoanSchemes'
 
 const Home = () => {
   return (
@@ -16,6 +17,7 @@ const Home = () => {
     <Hero/>
     <Lap/>
     <Choose/>
+    <LoanSchemes/>
     <ChooseUs/>
     <AboutUs/>
     <Apply/>
